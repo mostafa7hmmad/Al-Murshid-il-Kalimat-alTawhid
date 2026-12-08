@@ -156,4 +156,4 @@ This repository omits the dataset, generated evaluation outputs and indexes, loc
 
 ## Maintainer
 
-Developed by [Mostafa Hammad](https://www.linkedin.com/in/mostafa-hammad-154b42317/). See the [GitHub profile](https://github.com/mostafa7hmmad).
+Developed by [Mostafa Hammad](https://www.linkedin.com/in/mostafa-hammad-154b42317/). 
