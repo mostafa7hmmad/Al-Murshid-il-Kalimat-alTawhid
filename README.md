@@ -20,7 +20,8 @@ The chart compares dense retrieval, BM25, reciprocal-rank fusion (RRF), and hybr
 2. **Hybrid retrieval** combines local BGE-M3 dense search with Arabic-normalized BM25 using weighted reciprocal-rank fusion.
 3. **Reranking** uses a local BGE cross-encoder to prioritize the most relevant passages.
 4. **Answer generation** uses an OpenAI-compatible language-model API and returns an Arabic answer grounded in the retrieved book content.
-5. **Conversation policies** apply Arabic-language and topic checks and can recommend relevant educational videos.
+5. **Per-user persistent history** stores each user's sessions, conversation turns, persona state, and shown video IDs in a local SQLite database (`storage/chat_history.sqlite`), keyed by a persistent `uid` / `sid` URL pair and browsable from a Gemini-style collapsible sidebar.
+6. **Conversation policies** apply strict Arabic-only language checks, multi-dialect greeting handling, and contextual YouTube video cards when genuinely helpful.
 
 The embedding and reranking models run on the host machine. Set `MODEL_DEVICE=auto` to use CUDA when PyTorch detects a compatible GPU; otherwise the application falls back to CPU. Query understanding and answer generation require an API key and an internet connection.
 
@@ -40,8 +41,8 @@ Install a PyTorch build that matches your operating system and CUDA setup by fol
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/mostafa7hmmad/Al-Murshid-ila-Kalimat-al-Tawhid.git
-cd Al-Murshid-ila-Kalimat-al-Tawhid
+git clone https://github.com/mostafa7hmmad/Al-Murshid-il-Kalimat-al-Taw-d.git
+cd Al-Murshid-il-Kalimat-al-Taw-d
 ```
 
 ### 2. Get the preprocessed dataset
@@ -142,6 +143,8 @@ The `.env.example` file documents the main settings. Common options include:
 | `MODEL_DEVICE` | `auto`, `cuda`, or `cpu` |
 | `MODEL_DTYPE` | `float16`, `float32`, or `auto` |
 | `BOOK_JSON_PATH` | Preprocessed book JSON used to build the indexes |
+
+The local SQLite chat-history database is created automatically at `storage/chat_history.sqlite` on first run to persist per-user sessions (`uid`/`sid`) across browser reloads and server restarts.
 
 ## Dataset and book
 
