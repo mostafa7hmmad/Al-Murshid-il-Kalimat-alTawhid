@@ -1,0 +1,86 @@
+[
+  {
+    "video_id": "VIDEO_MEANING_01",
+    "topic_key": "TOPIC_MEANING",
+    "title": "هل تعلم ما معنى لا إله إلا الله",
+    "speaker": "الشيخ عبد الرزاق البدر",
+    "duration": "24:44",
+    "description": "تفكيك معنى الكلمة وبيان المقصود بها بأسلوب واضح ومتدرج.",
+    "url": "https://www.youtube.com/watch?v=Heh-MxbHTvY",
+    "topics": [
+      "مدلول ومعنى كلمة التوحيد: لا إله إلا الله"
+    ],
+    "scope_note_ar": null
+  },
+  {
+    "video_id": "VIDEO_CONDITIONS_01",
+    "topic_key": "TOPIC_CONDITIONS",
+    "title": "شروط كلمة التوحيد لا إله إلا الله",
+    "speaker": "الشيخ عبد الرزاق البدر",
+    "duration": "25:50",
+    "description": "شرح الشروط السبعة كاملة في مقطع واحد مترابط مع ذكر دليل كل شرط من القرآن والسنة.",
+    "url": "https://www.youtube.com/watch?v=ooFLmJBAaWo",
+    "topics": [
+      "شروط لا إله إلا الله"
+    ],
+    "scope_note_ar": null
+  },
+  {
+    "video_id": "VIDEO_PILLARS_01",
+    "topic_key": "TOPIC_PILLARS",
+    "title": "شرح ركني كلمة التوحيد (لا إله إلا الله): النفي والإثبات",
+    "speaker": "الشيخ عبد الرزاق البدر",
+    "duration": "02:55",
+    "description": "توضيح ركني الكلمة الأساسيين، النفي في «لا إله» والإثبات في «إلا الله».",
+    "url": "https://www.youtube.com/watch?v=uxrHhmScSVQ",
+    "topics": [
+      "مدلول ومعنى كلمة التوحيد",
+      "أركان لا إله إلا الله"
+    ],
+    "scope_note_ar": null
+  },
+  {
+    "video_id": "VIDEO_NULLIFIERS_01",
+    "topic_key": "TOPIC_NULLIFIERS",
+    "title": "الدرس الأول من شرح متن نواقض الإسلام",
+    "speaker": "الشيخ وليد السعيدان",
+    "duration": "01:37:39",
+    "description": "شرح تأصيلي مفصل لحقيقة النواقض وضوابطها وما يضاد أصل التوحيد.",
+    "url": "https://www.youtube.com/watch?v=GlHdzH_h3M8",
+    "topics": [
+      "نواقض شهادة أن لا إله إلا الله"
+    ],
+    "scope_note_ar": "ملاحظة نطاق: هذا الدرس شرح تأصيلي أوسع لمتن نواقض الإسلام وضوابطها، ولا يطابق كل تفصيل في فهرس الكتاب بحرفيته."
+  },
+  {
+    "video_id": "VIDEO_VIRTUES_01",
+    "topic_key": "TOPIC_VIRTUES",
+    "title": "فضائل لا إله إلا الله",
+    "speaker": "الشيخ عبد الرزاق البدر",
+    "duration": "16:53",
+    "description": "استعراض فضائل كلمة التوحيد ومكانتها وثمراتها في الدنيا والآخرة.",
+    "url": "https://www.youtube.com/watch?v=FXhqcQVJTnI",
+    "topics": [
+      "فضائل كلمة التوحيد",
+      "فضائل كلمة التوحيد من القرآن الكريم",
+      "فضائل أخرى لهذه الكلمة من السنة"
+    ],
+    "scope_note_ar": null
+  },
+  {
+    "video_id": "VIDEO_COMPREHENSIVE_01",
+    "topic_key": "TOPIC_COMPREHENSIVE",
+    "title": "شرح رائع: معنى لا إله إلا الله وأركانها وشروطها ونواقضها",
+    "speaker": "الشيخ وليد السعيدان",
+    "duration": "52:38",
+    "description": "شرح شامل يجمع: المعنى (لا معبود بحق إلا الله والفرق بين توحيد الألوهية والربوبية)، والركنين (النفي والإثبات)، والشروط (ثمانية شروط ومنها الكفر بالطاغوت)، والنواقض (نواقض الإسلام العشرة وضوابطها).",
+    "url": "https://www.youtube.com/watch?v=w-BfRAYFn_c",
+    "topics": [
+      "مدلول ومعنى كلمة التوحيد",
+      "أركان لا إله إلا الله",
+      "شروط لا إله إلا الله",
+      "نواقض شهادة أن لا إله إلا الله"
+    ],
+    "scope_note_ar": "ملاحظة نطاق: يذكر هذا الدرس الشامل ثمانية شروط (منها الكفر بالطاغوت) ولا يتضمن قسمًا مستقلاً للفضائل، بينما يقرر الكتاب سبعة شروط ويخصص بابًا للفضائل."
+  }
+]

@@ -1,0 +1,32 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+api token's.txt
+
+# Private project planning files
+IMPLEMENTATION_PLAN.md
+PROJECT_CONTEXT.md
+implementation_plan-converted-to-pdf.pdf
+
+# Private corpus and local model weights
+/DataSet/
+/embedding-models/
+/rerankers/
+
+# Generated indexes, local chat history db, and evaluation artifacts
+/storage/
+/evaluation_results/
+
+# Python and local environment artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local logs
+*.log

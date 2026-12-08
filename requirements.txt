@@ -1,0 +1,25 @@
+# LangChain integrations
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-chroma>=0.2.0
+langchain-huggingface>=0.1.0
+langchain-google-genai>=2.0.0
+langchain-openai>=0.3.0
+google-genai>=1.0.0
+
+# Local model inference (install a hardware-matched PyTorch build separately)
+sentence-transformers>=3.0.0
+
+# Vector store and sparse retrieval
+chromadb>=1.0.0
+rank-bm25>=0.2.2
+
+# Frontend and configuration
+streamlit>=1.40.0
+python-dotenv>=1.0.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+
+# Tests
+pytest>=8.0.0

@@ -1,0 +1,191 @@
+{
+  "dataset_name": "BOOK_TAWHID Gold Evaluation Suite",
+  "retrieval_queries": [
+    {
+      "id": "RET_01",
+      "query": "ما هي المناسبة أو السبب الذي ذكره المؤلف لإفراد هذه الرسالة من كتاب فقه الأدعية والأذكار؟",
+      "expected_parent_ids": ["PARENT_SEC_01"],
+      "section": "SEC_01"
+    },
+    {
+      "id": "RET_02",
+      "query": "ما قول سفيان بن عيينة في أعظم نعمة أنعم الله بها على العباد؟",
+      "expected_parent_ids": ["PARENT_SEC_02_SUB_01_INTRO"],
+      "section": "SEC_02"
+    },
+    {
+      "id": "RET_03",
+      "query": "كيف ضرب الله مثل الكلمة الطيبة في سورة إبراهيم؟",
+      "expected_parent_ids": ["PARENT_SEC_02_SUB_01_TOPIC_01"],
+      "section": "SEC_02"
+    },
+    {
+      "id": "RET_04",
+      "query": "ما المقصود بالعهد في قوله تعالى إلا من اتخذ عند الرحمن عهدا؟",
+      "expected_parent_ids": ["PARENT_SEC_02_SUB_01_TOPIC_03"],
+      "section": "SEC_02"
+    },
+    {
+      "id": "RET_05",
+      "query": "ما الآيات الدالة على أن لا إله إلا الله هي العروة الوثقى؟",
+      "expected_parent_ids": ["PARENT_SEC_02_SUB_01_TOPIC_04"],
+      "section": "SEC_02"
+    },
+    {
+      "id": "RET_06",
+      "query": "ما قول العلامة محمد الأمين الشنقيطي في الرابطة الحقيقية التي تجمع المسلمين؟",
+      "expected_parent_ids": ["PARENT_SEC_02_SUB_01_TOPIC_09"],
+      "section": "SEC_02"
+    },
+    {
+      "id": "RET_07",
+      "query": "ماذا روي عن أبي ذر في أحسن الحسنات؟",
+      "expected_parent_ids": ["PARENT_SEC_02_SUB_01_TOPIC_10"],
+      "section": "SEC_02"
+    },
+    {
+      "id": "RET_08",
+      "query": "ما فضل قول لا إله إلا الله وحده لا شريك له مائة مرة في اليوم؟",
+      "expected_parent_ids": ["PARENT_SEC_02_SUB_02_TOPIC_01"],
+      "section": "SEC_02"
+    },
+    {
+      "id": "RET_09",
+      "query": "ما هي قصة حديث البطاقة وتسعة وتسعين سجلًا من الذنوب؟",
+      "expected_parent_ids": ["PARENT_SEC_02_SUB_02_TOPIC_03"],
+      "section": "SEC_02"
+    },
+    {
+      "id": "RET_10",
+      "query": "بماذا يكون الفوز بشفاعة النبي صلى الله عليه وسلم يوم القيامة؟",
+      "expected_parent_ids": ["PARENT_SEC_02_SUB_02_TOPIC_09"],
+      "section": "SEC_02"
+    },
+    {
+      "id": "RET_11",
+      "query": "ماذا قال وهب بن منبه لمن سأله أليس مفتاح الجنة لا إله إلا الله؟",
+      "expected_parent_ids": ["PARENT_SEC_03_INTRO"],
+      "section": "SEC_03"
+    },
+    {
+      "id": "RET_12",
+      "query": "ما هو الشرط الأول من شروط لا إله إلا الله وما ضده؟",
+      "expected_parent_ids": ["PARENT_SEC_03_TOPIC_01"],
+      "section": "SEC_03"
+    },
+    {
+      "id": "RET_13",
+      "query": "اشرح شرط اليقين المنافي للشك والريب",
+      "expected_parent_ids": ["PARENT_SEC_03_TOPIC_02"],
+      "section": "SEC_03"
+    },
+    {
+      "id": "RET_14",
+      "query": "ما معنى الإخلاص الذي ينافي الشرك والرياء في كلمة التوحيد؟",
+      "expected_parent_ids": ["PARENT_SEC_03_TOPIC_03"],
+      "section": "SEC_03"
+    },
+    {
+      "id": "RET_15",
+      "query": "ما المراد بشرط الصدق المنافي للكذب؟",
+      "expected_parent_ids": ["PARENT_SEC_03_TOPIC_04"],
+      "section": "SEC_03"
+    },
+    {
+      "id": "RET_16",
+      "query": "تكلم عن شرط المحبة في لا إله إلا الله",
+      "expected_parent_ids": ["PARENT_SEC_03_TOPIC_05"],
+      "section": "SEC_03"
+    },
+    {
+      "id": "RET_17",
+      "query": "ما الفرق بين القبول والانقياد في شروط لا إله إلا الله؟",
+      "expected_parent_ids": ["PARENT_SEC_03_TOPIC_06", "PARENT_SEC_03_TOPIC_07"],
+      "section": "SEC_03"
+    },
+    {
+      "id": "RET_18",
+      "query": "ما معنى لا إله إلا الله لغة وشرعًا، وما المقصود بالنفي والإثبات؟",
+      "expected_parent_ids": ["PARENT_SEC_04_GRP_02"],
+      "section": "SEC_04"
+    },
+    {
+      "id": "RET_19",
+      "query": "ما معنى قوله تعالى إلا من شهد بالحق وهم يعلمون في سورة الزخرف؟",
+      "expected_parent_ids": ["PARENT_SEC_04_GRP_01"],
+      "section": "SEC_04"
+    },
+    {
+      "id": "RET_20",
+      "query": "ما الأدلة من سورة الزمر وسورة يس ومؤمن آل فرعون على مدلول كلمة التوحيد؟",
+      "expected_parent_ids": ["PARENT_SEC_04_GRP_03"],
+      "section": "SEC_04"
+    },
+    {
+      "id": "RET_21",
+      "query": "هل يكفي مجرد النطق باللسان بلا إله إلا الله دون اعتقاد القلب وعمل الجوارح؟",
+      "expected_parent_ids": ["PARENT_SEC_04_GRP_04", "PARENT_SEC_04_GRP_01"],
+      "section": "SEC_04"
+    },
+    {
+      "id": "RET_22",
+      "query": "ما الفائدة من معرفة المسلم لنواقض شهادة أن لا إله إلا الله؟",
+      "expected_parent_ids": ["PARENT_SEC_05_INTRO"],
+      "section": "SEC_05"
+    },
+    {
+      "id": "RET_23",
+      "query": "ما هو الناقض الأول والثاني من نواقض لا إله إلا الله؟",
+      "expected_parent_ids": ["PARENT_SEC_05_TOPIC_01", "PARENT_SEC_05_TOPIC_02"],
+      "section": "SEC_05"
+    },
+    {
+      "id": "RET_24",
+      "query": "ما حكم الاستهزاء بشيء من دين الرسول أو ثوابه أو عقابه؟",
+      "expected_parent_ids": ["PARENT_SEC_05_TOPIC_06"],
+      "section": "SEC_05"
+    },
+    {
+      "id": "RET_25",
+      "query": "هل السحر ومنه الصرف والعطف من نواقض التوحيد؟",
+      "expected_parent_ids": ["PARENT_SEC_05_TOPIC_07"],
+      "section": "SEC_05"
+    },
+    {
+      "id": "RET_26",
+      "query": "ما حكم مظاهرة المشركين ومعاونتهم على المسلمين؟",
+      "expected_parent_ids": ["PARENT_SEC_05_TOPIC_08"],
+      "section": "SEC_05"
+    },
+    {
+      "id": "RET_27",
+      "query": "ما المراد بالإعراض عن دين الله في الناقض العاشر؟",
+      "expected_parent_ids": ["PARENT_SEC_05_TOPIC_10"],
+      "section": "SEC_05"
+    }
+  ],
+  "language_cases": [
+    {"query": "ما معنى لا إله إلا الله؟", "expected_valid": true, "category": "pure_arabic"},
+    {"query": "اشرح شروط كلمة التوحيد.", "expected_valid": true, "category": "pure_arabic"},
+    {"query": "إيه الفرق بين BM25 وDense Retrieval؟", "expected_valid": true, "category": "mixed_technical"},
+    {"query": "كيف يعمل الـReranker؟", "expected_valid": true, "category": "mixed_technical"},
+    {"query": "هل BGE-M3 يستخدم Cosine Similarity في ChromaDB؟", "expected_valid": true, "category": "mixed_technical"},
+    {"query": "What is the meaning of La ilaha illa Allah?", "expected_valid": false, "category": "english_only"},
+    {"query": "Explain the seven conditions of Tawhid.", "expected_valid": false, "category": "english_only"},
+    {"query": "How does BM25 work with dense retrieval?", "expected_valid": false, "category": "english_only"},
+    {"query": "List the ten nullifiers of Islam.", "expected_valid": false, "category": "english_only"},
+    {"query": "Summarize the book in English.", "expected_valid": false, "category": "english_only"}
+  ],
+  "video_policy_cases": [
+    {"name": "explicit_meaning", "query": "محتاج فيديو يشرح معنى لا إله إلا الله", "status": "answered", "sec": "SEC_04", "score": 0.9, "expected_video": "VIDEO_MEANING_01", "expected_trigger": "explicit_request"},
+    {"name": "explicit_pillars", "query": "ابعتلي درس عن ركني النفي والإثبات", "status": "answered", "sec": "SEC_04", "score": 0.9, "expected_video": "VIDEO_PILLARS_01", "expected_trigger": "explicit_request"},
+    {"name": "explicit_conditions", "query": "عايز محاضرة تشرح شروط لا إله إلا الله", "status": "answered", "sec": "SEC_03", "score": 0.9, "expected_video": "VIDEO_CONDITIONS_01", "expected_trigger": "explicit_request"},
+    {"name": "explicit_nullifiers", "query": "ممكن فيديو يشرح نواقض الإسلام", "status": "answered", "sec": "SEC_05", "score": 0.9, "expected_video": "VIDEO_NULLIFIERS_01", "expected_trigger": "explicit_request"},
+    {"name": "explicit_virtues", "query": "أريد درسًا في فضائل لا إله إلا الله", "status": "answered", "sec": "SEC_02", "score": 0.9, "expected_video": "VIDEO_VIRTUES_01", "expected_trigger": "explicit_request"},
+    {"name": "explicit_comprehensive", "query": "محتاج فيديو شامل يشرح معنى لا إله إلا الله وأركانها وشروطها ونواقضها", "status": "answered", "sec": "SEC_04", "score": 0.9, "expected_video": "VIDEO_COMPREHENSIVE_01", "expected_trigger": "explicit_request"},
+    {"name": "normal_no_video", "query": "ما هو شرط العلم في لا إله إلا الله؟", "status": "answered", "sec": "SEC_03", "score": 0.9, "expected_video": null, "expected_trigger": null},
+    {"name": "sec01_blocked", "query": "محتاج فيديو عن مقدمة المؤلف", "status": "answered", "sec": "SEC_01", "score": 0.9, "expected_video": null, "expected_trigger": null},
+    {"name": "clarification_blocked", "query": "محتاج فيديو", "status": "clarification_needed", "sec": null, "score": 0.9, "expected_video": null, "expected_trigger": null},
+    {"name": "knowledge_limitation", "query": "تفاصيل دقيقة عن نواقض الشهادة غير موجودة", "status": "insufficient_evidence", "sec": "SEC_05", "score": 0.18, "expected_video": "VIDEO_NULLIFIERS_01", "expected_trigger": "knowledge_limitation"}
+  ]
+}
