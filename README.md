@@ -10,9 +10,14 @@ An Arabic-first retrieval-augmented generation (RAG) assistant grounded in *Kali
 
 ## Retrieval evaluation
 
-The chart compares dense retrieval, BM25, reciprocal-rank fusion (RRF), and hybrid retrieval with a cross-encoder reranker on the `BOOK_TAWHID Gold Set`.
+Results on the `BOOK_TAWHID Gold Set` (27 retrieval queries):
 
-![Retrieval pipeline comparison on the BOOK_TAWHID Gold Set](assets/retrieval-pipeline-comparison.png)
+| Retrieval method | Recall@5 | Recall@8 | MRR@5 | nDCG@5 |
+| --- | ---: | ---: | ---: | ---: |
+| Dense (BGE-M3) | 0.9259 | 0.9259 | 0.8642 | 0.8672 |
+| BM25 | 1.0000 | 1.0000 | 0.9815 | 0.9577 |
+| Hybrid RRF | 1.0000 | 1.0000 | 0.9105 | 0.9210 |
+| Hybrid + Reranker | 1.0000 | 1.0000 | 0.9630 | 0.9606 |
 
 ## How it works
 
