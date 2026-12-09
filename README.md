@@ -19,7 +19,7 @@ The chart compares dense retrieval, BM25, reciprocal-rank fusion (RRF), and hybr
 1. **Query understanding** interprets the user's question and asks one focused clarification when needed.
 2. **Hybrid retrieval** combines local BGE-M3 dense search with Arabic-normalized BM25 using weighted reciprocal-rank fusion.
 3. **Reranking** uses a local BGE cross-encoder to prioritize the most relevant passages.
-4. **Answer generation** uses an OpenAI-compatible language-model API and returns an Arabic answer grounded in the retrieved book content.
+4. **Answer generation** uses GLM-5.3-Flash (`zai-org/glm-5.3-flash`) through Deploy.com's OpenAI-compatible API and returns an Arabic answer grounded in the retrieved book content.
 5. **Per-user persistent history** stores each user's sessions, conversation turns, persona state, and shown video IDs in a local SQLite database (`storage/chat_history.sqlite`), keyed by a persistent `uid` / `sid` URL pair and browsable from a Gemini-style collapsible sidebar.
 6. **Conversation policies** apply strict Arabic-only language checks, multi-dialect greeting handling, and contextual YouTube video cards when genuinely helpful.
 
@@ -31,7 +31,7 @@ The embedding and reranking models run on the host machine. Set `MODEL_DEVICE=au
 - Python 3.12 recommended
 - A CUDA-capable NVIDIA GPU is optional; CPU inference is supported but slower
 - The BGE-M3 and BGE reranker model files, stored locally (not included in this repository)
-- An API key for the configured OpenAI-compatible LLM provider
+- A Deploy.com API key for GLM-5.3-Flash
 - The preprocessed book dataset (available on request; see [Dataset and book](#dataset-and-book))
 
 Install a PyTorch build that matches your operating system and CUDA setup by following the [official PyTorch installation selector](https://pytorch.org/get-started/locally/). Then install the remaining project dependencies.
@@ -88,7 +88,7 @@ Install the matching PyTorch build as described above, then install the project 
 python -m pip install -r requirements.txt
 ```
 
-### 5. Configure the LLM API
+### 5. Configure the Deploy.com LLM API
 
 Copy the example environment file and set your API key. Never commit `.env` or API tokens.
 
@@ -104,7 +104,7 @@ macOS/Linux:
 cp .env.example .env
 ```
 
-Set `GENERATION_LLM_API_KEY` in `.env`. The model name and primary and fallback API base URLs can also be changed there.
+Set your Deploy.com API key in `GENERATION_LLM_API_KEY` in `.env`. The default model is `zai-org/glm-5.3-flash`; the model name and primary and fallback API base URLs can also be changed there.
 
 ### 6. Build the local search indexes
 
@@ -135,9 +135,9 @@ The `.env.example` file documents the main settings. Common options include:
 | Variable | Purpose |
 | --- | --- |
 | `GENERATION_LLM_API_KEY` | API credential used for query understanding and answer generation |
-| `GENERATION_LLM_MODEL` | OpenAI-compatible model name |
-| `GENERATION_LLM_BASE_URL` | Primary API endpoint |
-| `GENERATION_LLM_FALLBACK_BASE_URL` | Optional regional fallback endpoint |
+| `GENERATION_LLM_MODEL` | Model name (default: `zai-org/glm-5.3-flash`) |
+| `GENERATION_LLM_BASE_URL` | Primary Deploy.com API endpoint |
+| `GENERATION_LLM_FALLBACK_BASE_URL` | Optional regional Deploy.com fallback endpoint |
 | `EMBEDDING_MODEL_PATH` | Local BGE-M3 model directory |
 | `RERANKER_MODEL_PATH` | Local BGE reranker directory |
 | `MODEL_DEVICE` | `auto`, `cuda`, or `cpu` |
