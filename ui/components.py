@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import re
+import time
 from typing import Literal
 
 import streamlit as st
@@ -231,13 +232,12 @@ def render_user_message(text: str) -> None:
     )
 
 
-def render_assistant_message(
+def _build_assistant_row_html(
     text: str,
     status: str = "answered",
     lang: Literal["ar", "en"] | None = None,
-    videos: list[RecommendedVideo] | None = None,
-) -> None:
-    """Render clean Gemini assistant response (no citations, no thinking traces)."""
+) -> str:
+    """Build direction-isolated HTML for an assistant response row."""
     resolved_lang = lang or detect_query_language(text)
     cls_dir = "is-rtl" if resolved_lang == "ar" else "is-ltr"
     body_html = render_bidi_markdown_html(text, lang=resolved_lang)
@@ -247,16 +247,53 @@ def render_assistant_message(
     elif status == "error":
         body_html = f'<div class="gem-error-banner">{body_html}</div>'
 
-    st.markdown(
-        f"""
-        <div class="gem-assistant-row {cls_dir}">
-            <div class="gem-sparkle-avatar">{_GEMINI_SPARKLE_SVG}</div>
-            <div class="gem-assistant-body">{body_html}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    return (
+        f'<div class="gem-assistant-row {cls_dir}">'
+        f'<div class="gem-sparkle-avatar">{_GEMINI_SPARKLE_SVG}</div>'
+        f'<div class="gem-assistant-body">{body_html}</div>'
+        "</div>"
     )
 
+
+def render_assistant_message(
+    text: str,
+    status: str = "answered",
+    lang: Literal["ar", "en"] | None = None,
+    videos: list[RecommendedVideo] | None = None,
+) -> None:
+    """Render clean Gemini assistant response (no citations, no thinking traces)."""
+    st.markdown(_build_assistant_row_html(text, status=status, lang=lang), unsafe_allow_html=True)
+    if videos:
+        for vid in videos:
+            st.markdown(build_video_card_html(vid), unsafe_allow_html=True)
+
+
+def render_assistant_message_streaming(
+    text: str,
+    status: str = "answered",
+    lang: Literal["ar", "en"] | None = None,
+    videos: list[RecommendedVideo] | None = None,
+) -> None:
+    """Stream assistant response token-by-token smoothly with full RTL/Markdown rendering."""
+    resolved_lang = lang or detect_query_language(text)
+    tokens = re.findall(r"\S+\s*", text or "")
+    slot = st.empty()
+
+    if len(tokens) > 2:
+        step = 2
+        acc = ""
+        for idx in range(0, len(tokens), step):
+            acc += "".join(tokens[idx : idx + step])
+            slot.markdown(
+                _build_assistant_row_html(acc, status=status, lang=resolved_lang),
+                unsafe_allow_html=True,
+            )
+            time.sleep(0.02)
+
+    slot.markdown(
+        _build_assistant_row_html(text, status=status, lang=resolved_lang),
+        unsafe_allow_html=True,
+    )
     if videos:
         for vid in videos:
             st.markdown(build_video_card_html(vid), unsafe_allow_html=True)

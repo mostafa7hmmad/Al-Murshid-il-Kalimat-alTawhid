@@ -18,7 +18,22 @@ def turns_to_langchain_messages(turns: list[ConversationTurn], window: int = 6) 
         if turn.role == "user":
             msgs.append(HumanMessage(content=turn.content_ar))
         else:
-            msgs.append(AIMessage(content=turn.content_ar))
+            content = turn.content_ar
+            if turn.recommended_resources:
+                vid_notes = []
+                for vid in turn.recommended_resources:
+                    scope = f" | ملاحظة النطاق: {vid.scope_note_ar}" if vid.scope_note_ar else ""
+                    vid_notes.append(
+                        f"- العنوان: {vid.title} | المقدم: {vid.speaker} | المدة: {vid.duration} "
+                        f"| الوصف: {vid.description}{scope}"
+                    )
+                content = (
+                    f"{content}\n\n"
+                    "[ملاحظة سياق داخلية — بطاقة الفيديو التعليمية التي تم ترشيحها وعرضها للمستخدم في هذا الرد:\n"
+                    + "\n".join(vid_notes)
+                    + "]"
+                )
+            msgs.append(AIMessage(content=content))
     return msgs
 
 

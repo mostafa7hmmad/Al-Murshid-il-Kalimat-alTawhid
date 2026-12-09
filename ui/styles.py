@@ -27,8 +27,9 @@ html, body, .stApp {
     font-family: 'Cairo', 'Inter', 'Segoe UI', 'Tahoma', sans-serif !important;
 }
 
-/* Hide only Streamlit deploy/footer chrome while keeping the Gemini sidebar toggle clickable */
-[data-testid="stToolbar"],
+/* Hide only Deploy & MainMenu chrome while keeping the sidebar toggle icon visible on all viewports */
+[data-testid="stAppDeployButton"],
+[data-testid="stMainMenu"],
 #MainMenu,
 footer {
     display: none !important;
@@ -37,10 +38,38 @@ footer {
 header[data-testid="stHeader"] {
     background: transparent !important;
     pointer-events: none !important;
+    z-index: 1200 !important;
 }
+[data-testid="stExpandSidebarButton"],
 [data-testid="collapsedControl"],
-[data-testid="stSidebarCollapsedControl"],
-header[data-testid="stHeader"] button {
+[data-testid="stSidebarCollapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: fixed !important;
+    top: 14px !important;
+    left: 14px !important;
+    z-index: 1201 !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    background-color: var(--gem-surface) !important;
+    border: 1px solid var(--gem-border) !important;
+    color: var(--gem-text) !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+[data-testid="stExpandSidebarButton"] svg,
+[data-testid="collapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] svg {
+    color: var(--gem-text) !important;
+    fill: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+header[data-testid="stHeader"] button,
+header[data-testid="stHeader"] * {
     pointer-events: auto !important;
     color: var(--gem-text) !important;
 }
@@ -88,12 +117,12 @@ section[data-testid="stSidebar"] div.stButton > button[kind="primary"] {
     margin: 0 auto !important;
 }
 
-/* Top-Left Floating New Chat Pill Button (offset cleanly right of sidebar toggle) */
+/* Top-Left Floating New Chat Pill Button (visible when sidebar is collapsed) */
 .st-key-new_chat_pill {
     position: fixed !important;
     top: 16px !important;
     left: 60px !important;
-    z-index: 1000 !important;
+    z-index: 100 !important;
     width: auto !important;
 }
 .st-key-new_chat_pill > button[kind="secondary"] {
@@ -495,7 +524,16 @@ a.gem-yt-card:hover .gem-yt-cta {
 
 @media (max-width: 960px) {
     .block-container {
+        padding-top: 3.4rem !important;
         padding-bottom: 145px !important;
+    }
+    .st-key-new_chat_pill {
+        top: 14px !important;
+        left: 58px !important;
+    }
+    .st-key-new_chat_pill > button[kind="secondary"] {
+        padding: 0.30rem 0.72rem !important;
+        font-size: 0.79rem !important;
     }
     .social-dock-left {
         top: 14px;

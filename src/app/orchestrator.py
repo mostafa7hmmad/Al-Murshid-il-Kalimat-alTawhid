@@ -110,6 +110,14 @@ class ChatOrchestrator:
             )
 
     @staticmethod
+    def _has_learning_history(state: ConversationState) -> bool:
+        return bool(
+            state.video_state.recent_topic_queries
+            or any(t.citations for t in state.turns)
+            or (bool(state.turns) and not state.persona_introduced)
+        )
+
+    @staticmethod
     def _identity_reply(state: ConversationState, user_input: str, user_language: str, greeting_type: str) -> str:
         """Question-aware, session-aware identity reply (never repeats the same intro paragraph)."""
         kind = classify_identity_kind(user_input)
@@ -117,7 +125,7 @@ class ChatOrchestrator:
             user_language=user_language,  # type: ignore[arg-type]
             greeting_type=greeting_type,  # type: ignore[arg-type]
             identity_kind=kind,
-            persona_introduced=state.persona_introduced,
+            persona_introduced=(state.persona_introduced or bool(state.turns)),
             shown_kinds=state.shown_identity_kinds,
         )
         state.persona_introduced = True
@@ -155,7 +163,12 @@ class ChatOrchestrator:
                 latency_ms=latency,
             )
 
-        if pre.route == "fast_identity":
+        is_mid_convo_plan = (
+            classify_identity_kind(user_input) == "study_plan"
+            and self._has_learning_history(state)
+        )
+
+        if pre.route == "fast_identity" and not is_mid_convo_plan:
             msg = self._identity_reply(state, user_input, pre.user_language, pre.greeting_type)
             latency["total_ms"] = round((time.perf_counter() - t0) * 1000, 2)
             self._record_exchange(
@@ -245,7 +258,7 @@ class ChatOrchestrator:
                         latency_ms=latency,
                     )
 
-                if decision.intent == "identity":
+                if decision.intent == "identity" and not is_mid_convo_plan:
                     g_type = "islamic" if decision.has_islamic_greeting else detect_greeting_type(user_input)
                     msg = self._identity_reply(state, user_input, user_language, g_type)
                     state.pending_clarification = None
@@ -308,7 +321,11 @@ class ChatOrchestrator:
                     )
 
                 state.pending_clarification = None
-                raw_search_query = decision.search_query_ar or decision.resolved_query_ar or user_input
+                raw_search_query = decision.search_query_ar or decision.resolved_query_ar or (
+                    "معنى كلمة التوحيد لا إله إلا الله أركانها وشروطها وفضائلها ونواقضها"
+                    if is_mid_convo_plan
+                    else user_input
+                )
                 search_query_ar = strip_leading_greetings(raw_search_query) or raw_search_query
 
             # 3. Hybrid Child Retrieval (Dense BGE-M3 + BM25 + RRF)

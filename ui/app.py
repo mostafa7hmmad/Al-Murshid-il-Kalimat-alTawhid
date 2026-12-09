@@ -18,6 +18,7 @@ from src.config.settings import load_app_identity
 from src.schemas.models import ChatResponse
 from ui.components import (
     render_assistant_message,
+    render_assistant_message_streaming,
     render_bottom_left_social_dock,
     render_empty_hero,
     render_history_sidebar,
@@ -53,7 +54,7 @@ def main() -> None:
         page_title=f"{identity.app_name_ar} | {identity.app_name_en}",
         page_icon="✨",
         layout="centered",
-        initial_sidebar_state="collapsed",
+        initial_sidebar_state="expanded",
     )
     inject_gemini_styles()
 
@@ -148,13 +149,14 @@ def main() -> None:
                 "message_ar": response.message_ar,
                 "recommended_resources": response.recommended_resources,
             }
-            render_assistant_message(
+            render_assistant_message_streaming(
                 text=response.message_ar,
                 status=response.status,
                 lang=response.response_language,
                 videos=response.recommended_resources,
             )
             st.session_state["ui_messages"].append(assistant_record)
+            st.rerun()
 
     render_bottom_left_social_dock(identity)
 

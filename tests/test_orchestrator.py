@@ -311,3 +311,58 @@ def test_persistent_user_id_and_session_history_store(tmp_path: Any) -> None:
     # Delete session cleanly
     orch2.delete_user_session("user-abc", "sess-u1-a")
     assert orch2.list_user_sessions("user-abc") == []
+
+
+def test_turns_to_langchain_messages_preserves_recommended_video_context() -> None:
+    from src.chains.clarifier import turns_to_langchain_messages
+    from src.schemas.models import RecommendedVideo
+    from src.schemas.state import ConversationTurn
+
+    vid = RecommendedVideo(
+        video_id="VIDEO_COMPREHENSIVE_01",
+        topic_key="TOPIC_COMPREHENSIVE",
+        title="شرح رائع: معنى لا إله إلا الله وأركانها وشروطها ونواقضها",
+        speaker="الشيخ وليد السعيدان",
+        duration="52:38",
+        url="https://www.youtube.com/watch?v=w-BfRAYFn_c",
+        description="درس شامل يشرح معنى الكلمة وأركانها وشروطها ونواقضها.",
+        scope_note_ar="يذكر هذا الدرس الشامل ثمانية شروط (منها الكفر بالطاغوت) ولا يتضمن قسمًا مستقلاً للفضائل، بينما يقرر الكتاب سبعة شروط ويخصص بابًا للفضائل.",
+    )
+    turns = [
+        ConversationTurn(role="user", content_ar="أريد شرحًا شاملًا"),
+        ConversationTurn(role="assistant", content_ar="إليك هذا الدرس.", recommended_resources=[vid]),
+    ]
+    msgs = turns_to_langchain_messages(turns)
+    assert len(msgs) == 2
+    assert "الشيخ وليد السعيدان" in msgs[1].content
+    assert "52:38" in msgs[1].content
+    assert "معنى لا إله إلا الله وأركانها وشروطها ونواقضها" in msgs[1].content
+
+
+def test_mid_conversation_study_plan_uses_generator_without_reintro() -> None:
+    container = _FakeContainer(
+        settings=Settings(),
+        hybrid_retriever=_FakeHybrid(),
+        reranker=_FakeReranker(),
+        hydrator=_FakeHydrator(),
+        clarifier=_FakeClarifier(),
+        generator=_FakeGenerator(),
+        video_matcher=VideoRecommendationStateMachine(load_video_catalog()),
+    )
+    orch = ChatOrchestrator(container)  # type: ignore[arg-type]
+
+    r1 = orch.handle_turn("sess-mid-plan", "ما معنى لا إله إلا الله؟")
+    assert r1.status == "answered"
+
+    r2 = orch.handle_turn(
+        "sess-mid-plan",
+        "طيب بص أنا عايزك تعملي بلان نمشي فيها خطوة في خطوة. وياريت لو تعملي جدول كده يبسطلي الكلام ده عشان أبقى عارف هنعمل إيه.",
+    )
+    assert r2.status == "answered"
+    assert "أنا **المرشد إلى كلمة التوحيد**" not in r2.message_ar
+    assert "هذه خطة عملية مبسّطة" not in r2.message_ar
+    assert "الناقض الرابع هو اعتقاد" in r2.message_ar
+
+    r3 = orch.handle_turn("sess-mid-plan", "تقدر تساعدني في إيه؟")
+    assert r3.status == "answered"
+    assert "أنا **المرشد إلى كلمة التوحيد**" not in r3.message_ar

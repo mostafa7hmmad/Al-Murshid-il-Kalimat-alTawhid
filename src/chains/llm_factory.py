@@ -189,5 +189,5 @@ def create_query_clarifier_llm(settings: Settings) -> ResilientStructuredLLM:
 
 def create_answer_generator_llm(settings: Settings) -> ResilientStructuredLLM:
     """Create Answer Generation LLM using the main model (zai-org/glm-5.3-flash) with failover."""
-    candidates = _build_main_llm_candidates(settings, temperature=0.2, timeout=35)
+    candidates = _build_main_llm_candidates(settings, temperature=0.18, timeout=35)
     return ResilientStructuredLLM(candidates=candidates, role="generation")
